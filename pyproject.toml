@@ -1,0 +1,21 @@
+[project]
+name = "multa-edge"
+version = "0.1.0"
+description = "Distilling a DINOv2 + TabICL multimodal model into an offline browser ONNX model."
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "torch",
+    "torchvision",
+    "timm",
+    "tabicl",
+    "catboost",
+    "scikit-learn",
+    "pandas",
+    "numpy",
+    "pillow",
+    "requests",
+    "huggingface-hub",
+    "onnx",
+    "onnxruntime",
+    "onnxscript",
+]
