@@ -1,0 +1,48 @@
+{
+  "n_units": 2160,
+  "n_skus": 235,
+  "pos_rate": 0.2569,
+  "dinov2_ms_per_img_gpu": 1.79,
+  "tabicl_ms_per_img_gpu": 2.98,
+  "models": {
+    "tabicl_tab_only": {
+      "roc_auc": 0.765,
+      "pr_auc": 0.5087,
+      "brier": 0.1584
+    },
+    "dinov2_cls_only": {
+      "roc_auc": 0.7275,
+      "pr_auc": 0.4724,
+      "brier": 0.1769
+    },
+    "dinov2_patch_attn_only": {
+      "roc_auc": 0.7598,
+      "pr_auc": 0.5015,
+      "brier": 0.1687
+    },
+    "catboost_tab_plus_patch": {
+      "roc_auc": 0.7689,
+      "pr_auc": 0.5137,
+      "brier": 0.1607
+    },
+    "teacher_dinov2_patch_tabicl": {
+      "roc_auc": 0.777,
+      "pr_auc": 0.5204,
+      "brier": 0.1563
+    },
+    "student_raw": {
+      "roc_auc": 0.748,
+      "pr_auc": 0.4921,
+      "brier": 0.1694
+    },
+    "student_distilled": {
+      "roc_auc": 0.7665,
+      "pr_auc": 0.5063,
+      "brier": 0.1588
+    }
+  },
+  "student_params": 1648802,
+  "onnx_size_mb": 4.05,
+  "onnx_cpu_ms": 3.25,
+  "onnx_max_diff": 4.54e-07
+}
