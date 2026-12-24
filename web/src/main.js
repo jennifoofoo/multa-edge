@@ -60,6 +60,7 @@ let currentImageTensor = null;
 let currentAttn = null;
 let currentMeta = {};
 let currentTruth = "";
+let isCustomPhoto = false;
 let showFullMap = false;
 let hoverCell = null;
 let running = false;
@@ -161,9 +162,16 @@ function pointerToCell(ev) {
 }
 
 function applianceName() {
-  const brand = currentMeta.brand && currentMeta.brand !== "NA" ? currentMeta.brand : "";
-  const type = currentMeta.product_type || "appliance";
+  const brand = currentMeta.brand && currentMeta.brand !== "NA" && currentMeta.brand !== "Other" ? currentMeta.brand : "";
+  const type = currentMeta.product_type && currentMeta.product_type !== "Other" ? currentMeta.product_type : "appliance";
   return brand ? `${brand} ${type}` : type;
+}
+
+function resetMetaToNeutral() {
+  const neutral = {};
+  for (const col of spec.cat_cols) neutral[col] = "Other";
+  for (const col of spec.num_cols) neutral[col] = spec.num_stats[col].median;
+  setMetaUI(neutral);
 }
 
 async function runInference() {
@@ -187,7 +195,11 @@ async function runInference() {
     currentAttn = Float32Array.from(results.attn_map.data);
     const pct = Math.round(prob * 100);
 
-    const truthText = currentTruth ? `Actual grade: ${currentTruth}, ` : "";
+    const truthText = currentTruth
+      ? `Actual grade: ${currentTruth}, `
+      : isCustomPhoto
+        ? "Adjust specs below for your appliance, "
+        : "";
     verdictLine.innerHTML =
       `The model gives this <strong>${applianceName()}</strong> a <strong>${pct}%</strong> chance of being graded Excellent. ` +
       `<span class="note">(${truthText}computed locally in ${ms} ms.)</span>`;
@@ -285,6 +297,7 @@ function loadImageUrl(url) {
 
 async function selectSample(idx) {
   activeIdx = idx;
+  isCustomPhoto = false;
   const item = samples[idx];
   document.querySelectorAll(".thumb").forEach((b, i) => b.classList.toggle("active", i === idx));
   setMetaUI(item.meta);
@@ -365,6 +378,10 @@ async function init() {
     if (!file) return;
     document.querySelectorAll(".thumb").forEach((b) => b.classList.remove("active"));
     currentTruth = "";
+    isCustomPhoto = true;
+    resetMetaToNeutral();
+    metaForm.hidden = false;
+    specsBtn.textContent = "Hide specs";
     const url = URL.createObjectURL(file);
     await loadImageUrl(url);
     URL.revokeObjectURL(url);
