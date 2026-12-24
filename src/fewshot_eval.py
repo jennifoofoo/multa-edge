@@ -118,22 +118,43 @@ def evaluate(model, root, k):
     return {"auc": float(np.mean(aucs)), "hit_rate": float(np.mean(hits)), "chance": float(chance)}
 
 
+class OnnxModel(nn.Module):
+    def __init__(self, path):
+        super().__init__()
+        import onnxruntime as ort
+
+        providers = ["CUDAExecutionProvider", "CPUExecutionProvider"] if DEVICE == "cuda" else ["CPUExecutionProvider"]
+        self.sess = ort.InferenceSession(str(path), providers=providers)
+        self.in_name = self.sess.get_inputs()[0].name
+
+    def forward(self, x):
+        arr = x.detach().cpu().numpy()
+        outs = [self.sess.run(None, {self.in_name: arr[i : i + 1]})[0] for i in range(len(arr))]
+        return torch.from_numpy(np.concatenate(outs, axis=0))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--data", type=Path, required=True)
     ap.add_argument("--model", default="teacher")
+    ap.add_argument("--onnx", type=Path, help="Path to exported ONNX model with image->patches interface")
     ap.add_argument("--k", type=int, default=10, choices=range(1, 11))
     ap.add_argument("--categories", nargs="+", default=TEST_CATEGORIES)
     ap.add_argument("--out", type=Path)
     args = ap.parse_args()
 
-    model = (Teacher() if args.model == "teacher" else Cnn(args.model)).eval().to(DEVICE)
+    if args.onnx:
+        model = OnnxModel(args.onnx)
+        model_label = str(args.onnx)
+    else:
+        model = (Teacher() if args.model == "teacher" else Cnn(args.model)).eval().to(DEVICE)
+        model_label = args.model
     res = {c: evaluate(model, args.data / c, args.k) for c in args.categories}
     res["mean"] = {m: float(np.mean([res[c][m] for c in args.categories])) for m in ("auc", "hit_rate", "chance")}
     for name, r in res.items():
         print(f"{name:12s} AUC {r['auc']:.3f} | hottest patch on defect {r['hit_rate']:.1%} (chance {r['chance']:.1%})")
     if args.out:
-        args.out.write_text(json.dumps({"model": args.model, "k": args.k, **res}, indent=2))
+        args.out.write_text(json.dumps({"model": model_label, "k": args.k, **res}, indent=2))
 
 
 if __name__ == "__main__":
