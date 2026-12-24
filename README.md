@@ -15,6 +15,10 @@ Trained on 2,160 refurbished household appliances from [TudoBonus](https://huggi
 | Student distilled (ONNX) | 0.7665 | 0.5063 | 0.1588 | 4.05 MB |
 | Teacher (DINOv2 + TabICLv2) | 0.7770 | 0.5204 | 0.1563 | GPU |
 
+## Why one photo
+
+Using every photo of an appliance raised the teacher from 0.777 to 0.840 ROC-AUC. But inspectors put small arrow stickers next to scratches and dents, and just detecting a sticker already gets 0.81. A sticker was detected on only 6 of the 2,160 first photos, so the model uses that one.
+
 ## Reproduce
 
 ```bash
