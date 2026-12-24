@@ -147,7 +147,7 @@ function drawOverlay() {
   } else {
     patchCaption.textContent = showFullMap
       ? "Stronger pink marks the patches the model weighted more heavily."
-      : "Hover or drag across the photo to inspect the 7x7 attention weights.";
+      : "Drag or hover across the photo to inspect the 7x7 attention weights.";
   }
 }
 
@@ -163,7 +163,7 @@ function pointerToCell(ev) {
 
 function applianceName() {
   const brand = currentMeta.brand && currentMeta.brand !== "NA" ? currentMeta.brand : "";
-  const type = currentMeta.product_type || "appliance";
+  const type = currentMeta.product_type && currentMeta.product_type !== "Other" ? currentMeta.product_type : "appliance";
   return brand ? `${brand} ${type}` : type;
 }
 
@@ -214,9 +214,9 @@ async function runInference() {
     const pct = Math.round(prob * 100);
 
     const truthText = currentTruth
-      ? `Actual grade: ${currentTruth}, `
+      ? `Actual grade: ${currentTruth}, base rate: 26%, `
       : isCustomPhoto
-        ? "Adjust specs below for your appliance, "
+        ? "Base rate: 26%, "
         : "";
     verdictLine.innerHTML =
       `The model gives this <strong>${applianceName()}</strong> a <strong>${pct}%</strong> chance of being graded Excellent. ` +
@@ -247,7 +247,8 @@ function buildControls(tabSpec) {
     placeholder.textContent = "Select...";
     placeholder.disabled = true;
     sel.appendChild(placeholder);
-    for (const optVal of tabSpec.categories[col]) {
+    const options = col === "product_type" ? [...tabSpec.categories[col], "Other"] : tabSpec.categories[col];
+    for (const optVal of options) {
       const opt = document.createElement("option");
       opt.value = optVal;
       opt.textContent = optVal;
@@ -293,7 +294,7 @@ function setMetaUI(meta) {
   for (const col of spec.cat_cols) {
     const sel = document.getElementById(`cat-${col}`);
     const val = String(meta[col] ?? "NA");
-    sel.value = spec.categories[col].includes(val) ? val : "";
+    sel.value = spec.categories[col].includes(val) ? val : col === "product_type" ? "Other" : "";
     currentMeta[col] = sel.value;
   }
   for (const col of spec.num_cols) {

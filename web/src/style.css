@@ -255,7 +255,6 @@ td {
   padding: 8px 10px 8px 0;
   border-bottom: 1px solid var(--line);
   text-align: left;
-  white-space: nowrap;
 }
 
 th {
@@ -267,7 +266,19 @@ th {
 th.num,
 td.num {
   text-align: right;
+  white-space: nowrap;
   font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 520px) {
+  table {
+    font-size: 13.5px;
+  }
+
+  th,
+  td {
+    padding: 7px 6px 7px 0;
+  }
 }
 
 tr.highlight td {

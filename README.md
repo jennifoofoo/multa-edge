@@ -19,10 +19,10 @@ Trained on 2,160 refurbished household appliances from [TudoBonus](https://huggi
 
 ```bash
 uv sync
-uv run python -m src.data
-uv run python -m src.teacher
-uv run python -m src.distill
-uv run python -m src.export_onnx
+uv run python src/data.py
+uv run python src/teacher.py
+uv run python src/distill.py
+uv run python src/export_onnx.py
 ```
 
 ## Web demo
