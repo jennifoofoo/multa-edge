@@ -162,20 +162,38 @@ function pointerToCell(ev) {
 }
 
 function applianceName() {
-  const brand = currentMeta.brand && currentMeta.brand !== "NA" && currentMeta.brand !== "Other" ? currentMeta.brand : "";
-  const type = currentMeta.product_type && currentMeta.product_type !== "Other" ? currentMeta.product_type : "appliance";
+  const brand = currentMeta.brand && currentMeta.brand !== "NA" ? currentMeta.brand : "";
+  const type = currentMeta.product_type || "appliance";
   return brand ? `${brand} ${type}` : type;
 }
 
-function resetMetaToNeutral() {
-  const neutral = {};
-  for (const col of spec.cat_cols) neutral[col] = "Other";
-  for (const col of spec.num_cols) neutral[col] = spec.num_stats[col].median;
-  setMetaUI(neutral);
+function hasMissingCats() {
+  return spec.cat_cols.some((col) => !currentMeta[col]);
+}
+
+function resetMetaForUpload() {
+  currentMeta = {};
+  for (const col of spec.cat_cols) {
+    const sel = document.getElementById(`cat-${col}`);
+    sel.value = "";
+    currentMeta[col] = "";
+  }
+  for (const col of spec.num_cols) {
+    const st = spec.num_stats[col];
+    const input = document.getElementById(`num-${col}`);
+    input.value = col === "original_value" ? String(Math.round(st.median)) : st.median.toFixed(1);
+    currentMeta[col] = st.median;
+  }
 }
 
 async function runInference() {
   if (!session || !spec || !currentImageTensor) return;
+  if (hasMissingCats()) {
+    currentAttn = null;
+    drawOverlay();
+    verdictLine.textContent = "Select the appliance specs below to run the model on your photo.";
+    return;
+  }
   if (running) {
     pendingRun = true;
     return;
@@ -224,7 +242,12 @@ function buildControls(tabSpec) {
 
     const sel = document.createElement("select");
     sel.id = `cat-${col}`;
-    for (const optVal of [...tabSpec.categories[col], "Other"]) {
+    const placeholder = document.createElement("option");
+    placeholder.value = "";
+    placeholder.textContent = "Select...";
+    placeholder.disabled = true;
+    sel.appendChild(placeholder);
+    for (const optVal of tabSpec.categories[col]) {
       const opt = document.createElement("option");
       opt.value = optVal;
       opt.textContent = optVal;
@@ -270,7 +293,7 @@ function setMetaUI(meta) {
   for (const col of spec.cat_cols) {
     const sel = document.getElementById(`cat-${col}`);
     const val = String(meta[col] ?? "NA");
-    sel.value = spec.categories[col].includes(val) ? val : "Other";
+    sel.value = spec.categories[col].includes(val) ? val : "";
     currentMeta[col] = sel.value;
   }
   for (const col of spec.num_cols) {
@@ -379,12 +402,14 @@ async function init() {
     document.querySelectorAll(".thumb").forEach((b) => b.classList.remove("active"));
     currentTruth = "";
     isCustomPhoto = true;
-    resetMetaToNeutral();
+    currentAttn = null;
+    resetMetaForUpload();
     metaForm.hidden = false;
     specsBtn.textContent = "Hide specs";
     const url = URL.createObjectURL(file);
     await loadImageUrl(url);
     URL.revokeObjectURL(url);
+    fileInput.value = "";
     runInference();
   });
 
