@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>multa-edge</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <main>
+      <h1>multa-edge</h1>
+      <p class="intro-text">
+        Predicts whether a refurbished household appliance gets an "Excellent" grade from one photo and intake specs.
+      </p>
+      <ul class="intro-list">
+        <li>Distilled from a GPU teacher (DINOv2 patch-attention + TabICLv2, 0.7770 AUC) into a 4.05 MB ONNX model (0.7665 AUC on unseen SKUs).</li>
+        <li>Runs locally in your browser with ONNX Runtime Web. No server, no photo uploads.</li>
+      </ul>
+
+      <figure class="photo-block">
+        <div class="photo-stage" id="stage-wrap">
+          <canvas id="photo-canvas" width="448" height="448"></canvas>
+          <canvas id="overlay-canvas" width="448" height="448"></canvas>
+        </div>
+        <figcaption id="patch-caption">
+          Hover or drag across the photo to inspect the 7x7 attention weights.
+        </figcaption>
+      </figure>
+
+      <p class="verdict" id="verdict-line">Loading the 4.05 MB ONNX model...</p>
+
+      <p class="actions">
+        <button type="button" class="action-link" id="next-btn">Next appliance</button>
+        <button type="button" class="action-link" id="map-btn">Show full attention map</button>
+        <button type="button" class="action-link" id="specs-btn">Edit specs</button>
+        <label class="action-link">
+          <input type="file" id="file-input" accept="image/*" capture="environment" />
+          <span>Try your own photo</span>
+        </label>
+      </p>
+
+      <div class="thumbs" id="samples-strip" aria-label="Sample appliances"></div>
+
+      <form class="specs-panel" id="meta-form" hidden>
+        <div class="specs-grid" id="cat-fields"></div>
+        <div class="specs-grid" id="num-fields"></div>
+      </form>
+
+      <h2>Held-out SKU benchmark</h2>
+      <p class="muted">
+        Five-fold GroupKFold by SKU on 2,160 refurbished household appliances from
+        <a href="https://huggingface.co/datasets/TudoBonus/tudobonus" target="_blank" rel="noreferrer">TudoBonus</a>
+        (CC BY 4.0). Only intake fields are used; post-inspection notes are dropped. Distillation beats the same small
+        student trained on hard labels in all five folds (0.7665 vs 0.7480 ROC-AUC) and slightly passes TabICLv2 on
+        tabular features alone.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Model</th>
+              <th class="num">ROC-AUC</th>
+              <th class="num">PR-AUC</th>
+              <th class="num">Brier</th>
+            </tr>
+          </thead>
+          <tbody id="benchmark-body"></tbody>
+        </table>
+      </div>
+
+      <footer>
+        <p class="muted">
+          Trained only on refurbished household appliances. Photos of other objects are out of distribution.
+          <a href="https://github.com/jennifoofoo/multa-edge" target="_blank" rel="noreferrer">Code on GitHub</a>.
+        </p>
+      </footer>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
