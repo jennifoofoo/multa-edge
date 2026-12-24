@@ -84,11 +84,11 @@
         </table>
       </div>
 
-      <h2>Why this demo uses one photo</h2>
+      <h2>Use of a single photo</h2>
       <p class="muted">
-        Using every photo of an appliance raised the teacher from 0.78 to 0.84 ROC-AUC. Then I looked at the photos.
-        Inspectors put small arrow stickers next to scratches and dents, and just detecting a sticker already gets
-        0.81. The first photo almost never shows one, so I kept the demo to a single photo.
+        The model only uses the first photo of each appliance. In the other photos, scratches and dents are often marked
+        with small arrow stickers from the inspection, which give away part of the grade. With all photos, the teacher
+        reaches 0.84 instead of 0.78 ROC-AUC, but the presence of a sticker alone already reaches 0.81.
       </p>
 
       <footer>
