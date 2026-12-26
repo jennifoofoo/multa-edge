@@ -1,0 +1,89 @@
+[
+  {
+    "id": "chewinggum",
+    "label": "Chewing gum",
+    "intact": [
+      "./examples/chewinggum/intact_0.jpg",
+      "./examples/chewinggum/intact_1.jpg",
+      "./examples/chewinggum/intact_2.jpg",
+      "./examples/chewinggum/intact_3.jpg",
+      "./examples/chewinggum/intact_4.jpg",
+      "./examples/chewinggum/intact_5.jpg"
+    ],
+    "tests": [
+      {
+        "label": "Damaged #1",
+        "src": "./examples/chewinggum/test_damaged_0.jpg",
+        "kind": "damaged"
+      },
+      {
+        "label": "Damaged #2",
+        "src": "./examples/chewinggum/test_damaged_1.jpg",
+        "kind": "damaged"
+      },
+      {
+        "label": "Intact",
+        "src": "./examples/chewinggum/test_intact.jpg",
+        "kind": "intact"
+      }
+    ]
+  },
+  {
+    "id": "pipe_fryum",
+    "label": "Pasta tubes",
+    "intact": [
+      "./examples/pipe_fryum/intact_0.jpg",
+      "./examples/pipe_fryum/intact_1.jpg",
+      "./examples/pipe_fryum/intact_2.jpg",
+      "./examples/pipe_fryum/intact_3.jpg",
+      "./examples/pipe_fryum/intact_4.jpg",
+      "./examples/pipe_fryum/intact_5.jpg"
+    ],
+    "tests": [
+      {
+        "label": "Damaged #1",
+        "src": "./examples/pipe_fryum/test_damaged_0.jpg",
+        "kind": "damaged"
+      },
+      {
+        "label": "Damaged #2",
+        "src": "./examples/pipe_fryum/test_damaged_1.jpg",
+        "kind": "damaged"
+      },
+      {
+        "label": "Intact",
+        "src": "./examples/pipe_fryum/test_intact.jpg",
+        "kind": "intact"
+      }
+    ]
+  },
+  {
+    "id": "fryum",
+    "label": "Snack rings",
+    "intact": [
+      "./examples/fryum/intact_0.jpg",
+      "./examples/fryum/intact_1.jpg",
+      "./examples/fryum/intact_2.jpg",
+      "./examples/fryum/intact_3.jpg",
+      "./examples/fryum/intact_4.jpg",
+      "./examples/fryum/intact_5.jpg"
+    ],
+    "tests": [
+      {
+        "label": "Damaged #1",
+        "src": "./examples/fryum/test_damaged_0.jpg",
+        "kind": "damaged"
+      },
+      {
+        "label": "Damaged #2",
+        "src": "./examples/fryum/test_damaged_1.jpg",
+        "kind": "damaged"
+      },
+      {
+        "label": "Intact",
+        "src": "./examples/fryum/test_intact.jpg",
+        "kind": "intact"
+      }
+    ]
+  }
+]

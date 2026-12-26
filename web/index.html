@@ -6,12 +6,12 @@
     <title>multa-edge</title>
     <meta
       name="description"
-      content="A 4 MB ONNX model distilled from DINOv2 and TabICLv2 that grades refurbished household appliances locally in your browser."
+      content="Few-shot defect highlighting in the browser using a 5.8 MB ONNX model distilled from DINOv2."
     />
     <meta property="og:title" content="multa-edge" />
     <meta
       property="og:description"
-      content="Grading refurbished appliances locally in the browser with a 4 MB distilled ONNX model."
+      content="Show 5 to 10 intact photos of an object, then inspect a new photo locally in your browser."
     />
     <meta property="og:type" content="website" />
     <link
@@ -24,13 +24,12 @@
     <main>
       <h1>multa-edge</h1>
       <p class="intro-text">
-        Predicts whether a refurbished household appliance gets an "Excellent" grade from one photo and intake specs.
-        Only 26% of units in the dataset are graded Excellent, so anything above 26% is above average.
+        Show 5 to 10 photos of intact objects of the same kind, then upload a new photo to highlight unusual spots.
+        Everything runs locally in your browser with a 5.8 MB ONNX model distilled from DINOv2. Your photos stay on
+        your device.
       </p>
-      <ul class="intro-list">
-        <li>Distilled from a GPU teacher (DINOv2 patch-attention + TabICLv2, 0.7770 AUC) into a 4.05 MB ONNX model (0.7665 AUC on unseen SKUs).</li>
-        <li>Runs locally in your browser with ONNX Runtime Web. Your photo stays on your device.</li>
-      </ul>
+
+      <p class="actions" id="example-sets" aria-label="Example sets"></p>
 
       <figure class="photo-block">
         <div class="photo-stage" id="stage-wrap">
@@ -38,36 +37,54 @@
           <canvas id="overlay-canvas" width="448" height="448"></canvas>
         </div>
         <figcaption id="patch-caption">
-          Drag or hover across the photo to inspect the 7x7 attention weights.
+          Drag or hover across the photo to inspect patch distances (32x32 grid).
         </figcaption>
       </figure>
 
-      <p class="verdict" id="verdict-line">Loading the 4.05 MB ONNX model...</p>
+      <p class="verdict" id="status-line">Loading the 5.8 MB ONNX model...</p>
 
       <p class="actions">
-        <button type="button" class="action-link" id="next-btn">Next appliance</button>
-        <button type="button" class="action-link" id="map-btn">Show full attention map</button>
-        <button type="button" class="action-link" id="specs-btn">Edit specs</button>
+        <span id="test-choices" class="inline-group"></span>
         <label class="action-link">
-          <input type="file" id="file-input" accept="image/*" />
-          <span>Try your own photo</span>
+          <input type="file" id="test-file-input" accept="image/*,.heic,.heif" />
+          <span>Test your own photo</span>
         </label>
+        <button type="button" class="action-link" id="toggle-map-btn">Hide highlight</button>
       </p>
 
-      <div class="thumbs" id="samples-strip" aria-label="Sample appliances"></div>
+      <div class="ref-section">
+        <div class="ref-header">
+          <span class="ref-title" id="ref-title">Intact reference photos (0)</span>
+          <span class="ref-actions">
+            <label class="action-link">
+              <input type="file" id="ref-file-input" accept="image/*,.heic,.heif" multiple />
+              <span>Add intact photos</span>
+            </label>
+            <button type="button" class="action-link" id="clear-refs-btn">Clear</button>
+          </span>
+        </div>
+        <div class="thumbs" id="ref-strip" aria-label="Intact reference photos"></div>
+      </div>
 
-      <form class="specs-panel" id="meta-form" hidden>
-        <div class="specs-grid" id="cat-fields"></div>
-        <div class="specs-grid" id="num-fields"></div>
-      </form>
-
-      <h2>How well it works</h2>
+      <h2>How it works</h2>
       <p class="muted">
-        Five-fold GroupKFold by SKU on 2,160 refurbished household appliances from
-        <a href="https://huggingface.co/datasets/TudoBonus/tudobonus" target="_blank" rel="noreferrer">TudoBonus</a>
-        (CC BY 4.0). Only intake fields are used; post-inspection notes are dropped. Distillation lifts the 4 MB
-        student over training on hard labels (0.7665 vs 0.7480 ROC-AUC) and puts it about on par with TabICLv2 on
-        tabular features alone (higher ROC-AUC, slightly behind on PR-AUC and Brier).
+        Each photo is turned into 32 x 32 normalized patch features. The features of your intact photos are kept in
+        memory (nothing is trained in the browser). For a new photo, each patch is compared against its closest stored
+        patch, and patches without a close match are highlighted.
+      </p>
+
+      <h2>Limitations</h2>
+      <ul>
+        <li>Objects have to look alike and be photographed from a similar angle.</li>
+        <li>The background should be plain and consistent across photos.</li>
+        <li>Small or low-contrast scratches and dents can be missed.</li>
+        <li>The page highlights the most unusual region rather than giving a damaged yes/no verdict.</li>
+      </ul>
+
+      <h2>Benchmark</h2>
+      <p class="muted">
+        Held-out VisA snack categories (cashew, chewinggum, fryum, pipe_fryum), 10 intact photos, simulated hand-held
+        rotation, zoom, shift, and brightness changes (mean of 3 draws). VisA is licensed under CC BY 4.0.
       </p>
 
       <div class="table-wrap">
@@ -76,18 +93,49 @@
             <tr>
               <th>Model</th>
               <th class="num">ROC-AUC</th>
-              <th class="num">PR-AUC</th>
-              <th class="num">Brier</th>
+              <th class="num">Hit rate</th>
+              <th class="num">Size</th>
             </tr>
           </thead>
-          <tbody id="benchmark-body"></tbody>
+          <tbody>
+            <tr>
+              <td>Chance</td>
+              <td class="num">0.500</td>
+              <td class="num">6.7%</td>
+              <td class="num">&mdash;</td>
+            </tr>
+            <tr>
+              <td>MobileNetV3-Small (not distilled)</td>
+              <td class="num">0.862</td>
+              <td class="num">70.3%</td>
+              <td class="num">3.7 MB</td>
+            </tr>
+            <tr class="highlight">
+              <td>Distilled student (this page)</td>
+              <td class="num">0.932</td>
+              <td class="num">85.1%</td>
+              <td class="num">5.8 MB</td>
+            </tr>
+            <tr>
+              <td>DINOv2 ViT-S/14 (8-bit ONNX)</td>
+              <td class="num">0.963</td>
+              <td class="num">90.3%</td>
+              <td class="num">23.5 MB</td>
+            </tr>
+            <tr>
+              <td>DINOv2 ViT-S/14 (teacher, FP32)</td>
+              <td class="num">0.967</td>
+              <td class="num">90.3%</td>
+              <td class="num">87.8 MB</td>
+            </tr>
+          </tbody>
         </table>
       </div>
 
       <footer>
         <p class="muted">
-          The demo model is trained on all 2,160 units (including the sample photos above); the table shows held-out
-          SKU scores. Photos of other objects are out of distribution.
+          Example photos from
+          <a href="https://github.com/amazon-science/spot-diff" target="_blank" rel="noreferrer">VisA</a> (CC BY 4.0).
           <a href="https://github.com/jennifoofoo/multa-edge" target="_blank" rel="noreferrer">Code on GitHub</a>.
         </p>
       </footer>
