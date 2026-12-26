@@ -73,13 +73,18 @@
         patch, and patches without a close match are highlighted.
       </p>
 
+      <p class="muted">
+        The method follows <a href="https://arxiv.org/abs/2106.08265" target="_blank" rel="noreferrer">PatchCore</a> and
+        <a href="https://arxiv.org/abs/2405.14529" target="_blank" rel="noreferrer">AnomalyDINO</a>.
+      </p>
+
       <h2>Limitations</h2>
       <ul>
         <li>Objects have to look alike and be photographed from a similar angle.</li>
         <li>The background should be plain and consistent across photos.</li>
         <li>Small or low-contrast scratches and dents can be missed.</li>
-        <li>The page shows how unusual each region is. It gives no damaged yes/no verdict, and intact photos can show a
-          faint highlight.</li>
+        <li>The circle marks the most unusual spot in every photo, also in intact ones. The color shows how unusual it is.
+          The page gives no damaged yes/no verdict.</li>
       </ul>
 
       <h2>Benchmark</h2>
@@ -113,10 +118,16 @@
               <td class="num">70.3%</td>
               <td class="num">3.7 MB</td>
             </tr>
+            <tr>
+              <td>EVA-02 Tiny, 9 blocks (not distilled, 8-bit)</td>
+              <td class="num">0.911</td>
+              <td class="num">82.5%</td>
+              <td class="num">5.8 MB</td>
+            </tr>
             <tr class="highlight">
               <td>Distilled student (this page)</td>
-              <td class="num">0.932</td>
-              <td class="num">85.1%</td>
+              <td class="num">0.931</td>
+              <td class="num">85.4%</td>
               <td class="num">5.8 MB</td>
             </tr>
             <tr>
@@ -135,8 +146,9 @@
         </table>
       </div>
       <p class="muted table-note">
-        On four other VisA categories used to choose the model (macaroni1, macaroni2, capsules, candle), the distilled
-        student reaches 0.744 ROC-AUC and a 45.5% hit rate. Those photos show several small objects at once. The page
+        The difference to EVA-02 Tiny without distillation is within the uncertainty. On four harder VisA categories
+        (macaroni1, macaroni2, capsules, candle), the distilled student reaches 0.744 ROC-AUC and a 47.2% hit rate,
+        DINOv2 0.814 and 69.0%. Those photos show several small objects at once. The page
         works best with one object that fills the frame.
       </p>
 

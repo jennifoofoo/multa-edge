@@ -72,7 +72,7 @@ describe("patch distances", () => {
 describe("highlight", () => {
   // Peak distances of the bundled example photos
   it("stays pale for intact photos and is strong for damaged ones", () => {
-    for (const peak of [0.096, 0.162, 0.165]) expect(highlightAlpha(peak)).toBeLessThan(0.15);
+    for (const peak of [0.096, 0.162, 0.169]) expect(highlightAlpha(peak)).toBeLessThan(0.25);
     for (const peak of [0.368, 0.413, 0.481]) expect(highlightAlpha(peak)).toBeCloseTo(0.72);
   });
 

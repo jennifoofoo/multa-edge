@@ -3,9 +3,10 @@ export const PATCHES = GRID * GRID;
 export const MIN_REFS = 5;
 export const MAX_REFS = 10;
 
-// Fixed distance scale, set with the bundled example photos
-const VISIBLE_FROM = 0.06;
-const FULL_FROM = 0.36;
+// Fixed distance scale from the VisA validation photos: 99% of intact patches are below about 0.1,
+// and nine in ten intact photos stay below about 0.2 at their most unusual patch
+const VISIBLE_FROM = 0.1;
+const FULL_FROM = 0.25;
 const MAX_ALPHA = 0.72;
 
 // Cosine similarity of each test patch to its closest patch in one reference photo

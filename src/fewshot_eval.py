@@ -8,6 +8,7 @@ photo by its distance to the closest stored patch. Nothing is trained here.
 """
 
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 import json
 from pathlib import Path
 import random
@@ -67,14 +68,20 @@ def handheld(im, seed, is_mask=False):
     return im.point(lambda v: min(255, int(v * gain))).resize((SIZE, SIZE), Image.BICUBIC)
 
 
+def photos(paths, seeds):
+    """Normalized [N, 3, 448, 448] batch of simulated hand-held photos."""
+
+    def load(p, s):
+        im = handheld(Image.open(p).convert("RGB"), s)
+        return (torch.from_numpy(np.array(im)).permute(2, 0, 1).float() / 255 - MEAN) / STD
+
+    with ThreadPoolExecutor(4) as pool:
+        return torch.stack(list(pool.map(load, paths, seeds)))
+
+
 @torch.no_grad()
-def extract(model, paths, seeds):
-    out = []
-    for i in range(0, len(paths), 8):
-        ims = [handheld(Image.open(p).convert("RGB"), s) for p, s in zip(paths[i : i + 8], seeds[i : i + 8])]
-        x = torch.stack([(torch.from_numpy(np.array(im)).permute(2, 0, 1).float() / 255 - MEAN) / STD for im in ims])
-        out.append(model(x.to(DEVICE)).cpu())
-    return torch.cat(out)
+def extract(model, x):
+    return torch.cat([model(b.to(DEVICE)).cpu() for b in x.split(8)])
 
 
 def distances(feats, bank):
@@ -82,10 +89,13 @@ def distances(feats, bank):
     return torch.stack([(1 - (f.to(DEVICE) @ bank.T).max(dim=1).values).cpu() for f in feats])
 
 
-def defect_patches(mask_path, seed):
-    """Patches touching the defect, widened by one patch. None if the crop cut the defect off."""
+def defect_mask(mask_path, seed):
     im = Image.open(mask_path).convert("L").point(lambda v: 255 if v > 0 else 0)
-    mask = np.array(handheld(im, seed, is_mask=True)) > 0
+    return np.array(handheld(im, seed, is_mask=True)) > 0
+
+
+def defect_patches(mask):
+    """Patches touching the defect, widened by one patch. None if the crop cut the defect off."""
     if not mask.any():
         return None
     patches = mask.reshape(GRID, 14, GRID, 14).max(axis=(1, 3))
@@ -93,29 +103,42 @@ def defect_patches(mask_path, seed):
     return wide[0, 0].numpy().ravel() > 0
 
 
-def evaluate(model, root, k):
+def load_category(root):
+    """Photos and masks of one VisA category: 30 reference, 60 intact and up to 60 damaged photos."""
     normal = sorted((root / "Data/Images/Normal").iterdir())
     defect = sorted((root / "Data/Images/Anomaly").iterdir())[:60]
     random.Random(0).shuffle(normal)
     support, normal = normal[:30], normal[30:90]
     test = normal + defect
-    y = np.r_[np.zeros(len(normal)), np.ones(len(defect))]
     seeds = [1000 + i for i in range(len(test))]
     masks = [
-        defect_patches(root / "Data/Masks/Anomaly" / f"{p.stem}.png", s)
-        for p, s in zip(defect, seeds[len(normal) :])
+        defect_mask(root / "Data/Masks/Anomaly" / f"{p.stem}.png", s) for p, s in zip(defect, seeds[len(normal) :])
     ]
-    f_support = extract(model, support, [5000 + i for i in range(30)])
-    f_test = extract(model, test, seeds)
+    return photos(support, [5000 + i for i in range(30)]), photos(test, seeds), len(normal), masks
 
-    aucs, hits = [], []
+
+def score(f_support, f_test, n_normal, masks, k):
+    """Photo scores [draws, photos] and hits [draws, damaged photos], NaN where the crop cut the defect off."""
+    patches = [defect_patches(m) for m in masks]
+    scores, hits = [], []
     for draw in range(N_DRAWS):
         d = distances(f_test, f_support[draw * 10 : draw * 10 + k].flatten(0, 1))
-        aucs.append(roc_auc_score(y, d.topk(10, dim=1).values.mean(dim=1).numpy()))
-        hottest = d[len(normal) :].argmax(dim=1).tolist()
-        hits.append(np.mean([m[h] for m, h in zip(masks, hottest) if m is not None]))
-    chance = np.mean([m.mean() for m in masks if m is not None])
-    return {"auc": float(np.mean(aucs)), "hit_rate": float(np.mean(hits)), "chance": float(chance)}
+        scores.append(d.topk(10, dim=1).values.mean(dim=1).numpy())
+        hottest = d[n_normal:].argmax(dim=1).tolist()
+        hits.append([np.nan if m is None else float(m[h]) for m, h in zip(patches, hottest)])
+    return np.array(scores), np.array(hits)
+
+
+def evaluate(model, root, k):
+    support, test, n_normal, masks = load_category(root)
+    scores, hits = score(extract(model, support), extract(model, test), n_normal, masks, k)
+    y = np.arange(len(test)) >= n_normal
+    chance = np.mean([defect_patches(m).mean() for m in masks if m.any()])
+    return {
+        "auc": float(np.mean([roc_auc_score(y, s) for s in scores])),
+        "hit_rate": float(np.nanmean(hits)),
+        "chance": float(chance),
+    }
 
 
 class OnnxModel(nn.Module):

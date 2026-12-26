@@ -137,7 +137,7 @@
     }
   },
   "what_did_not_work": [
-    "MobileNetV3-Small FPN student (1.35M params, 5.39 MB FP32) plateaued at VAL AUC 0.641 / hit 28.9% after 8 epochs of DINOv2 patch distillation (barely above un-distilled 0.639 / 27.4%); a pure local CNN lacks global self-attention context.",
+    "MobileNetV3-Small FPN student (1.35M params, 5.39 MB FP32) plateaued at VAL AUC 0.641 / hit 28.9% after 8 epochs of DINOv2 patch distillation (barely above un-distilled 0.639 / 27.4%).",
     "Pruned DINOv2 ViT-S/14 (3 blocks) was 7.24 MB in INT8 ONNX, exceeding the 6 MB limit.",
     "Standard EVA-02 TorchScript export duplicated RoPE sin/cos tables across blocks (19.35 MB INT8); caching a single shared FP16 RoPE buffer reduced 9-block EVA-02 Tiny INT8 ONNX to 5.84 MB."
   ]

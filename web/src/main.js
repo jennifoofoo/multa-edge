@@ -146,7 +146,7 @@ function drawOverlay() {
     overlayCtx.drawImage(small, 0, 0, width, height);
 
     const hot = hottestPatch(currentDists);
-    overlayCtx.strokeStyle = `rgba(255, 255, 255, ${highlightAlpha(currentDists[hot]) * 1.28})`;
+    overlayCtx.strokeStyle = `rgba(255, 255, 255, ${0.5 + 0.42 * highlightStrength(currentDists[hot])})`;
     overlayCtx.lineWidth = 2 * px;
     overlayCtx.beginPath();
     overlayCtx.arc(

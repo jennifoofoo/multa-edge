@@ -38,6 +38,7 @@ Page
 
 Go live
 - Tested with real phone photos of 10 intact and 5 damaged cookies. The highlight has to be on the damage in at least 4 of 5.
+- Status 2026-12-26: 4 of 5 with photos from the Industry Biscuit (Cookie) dataset (`results/cookie_test.json`). These are cropped industrial photos. The test with own phone photos, including HEIC, is still open.
 
 ## Model interface
 
