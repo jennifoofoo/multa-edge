@@ -5,7 +5,6 @@ data/
 .DS_Store
 web/node_modules/
 web/dist/
-web/public/ort/
 *.pt
 *.npz
 catboost_info/

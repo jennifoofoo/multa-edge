@@ -4,9 +4,8 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "copy-ort": "mkdir -p public/ort && cp node_modules/onnxruntime-web/dist/ort-wasm-simd-threaded*.wasm node_modules/onnxruntime-web/dist/ort-wasm-simd-threaded*.mjs public/ort/",
-    "dev": "npm run copy-ort && vite --host",
-    "build": "npm run copy-ort && vite build",
+    "dev": "vite --host",
+    "build": "vite build",
     "preview": "vite preview --host",
     "test": "vitest run"
   },
@@ -15,6 +14,6 @@
   },
   "devDependencies": {
     "vite": "^6.3.5",
-    "vitest": "^3.2.7"
+    "vitest": "^4.1.12"
   }
 }

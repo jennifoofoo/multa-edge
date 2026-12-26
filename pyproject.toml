@@ -1,7 +1,7 @@
 [project]
 name = "multa-edge"
 version = "0.1.0"
-description = "Distilling a DINOv2 + TabICL multimodal model into an offline browser ONNX model."
+description = "Few-shot defect highlighting in the browser with a small ONNX model distilled from DINOv2."
 requires-python = ">=3.11,<3.13"
 dependencies = [
     "torch",

@@ -1,4 +1,4 @@
-import * as ort from "onnxruntime-web";
+import * as ort from "onnxruntime-web/wasm";
 import { fitWithin, IMG_SIZE, imageToTensor, loadImage } from "./image.js";
 import {
   closestSimilarities,
@@ -12,8 +12,8 @@ import {
   patchDistances,
 } from "./patches.js";
 
-ort.env.wasm.wasmPaths = new URL("./ort/", window.location.href).href;
-ort.env.wasm.numThreads = Math.min(4, navigator.hardwareConcurrency || 2);
+// More threads need cross-origin isolation headers
+ort.env.wasm.numThreads = 1;
 
 const PHOTO_SIDE = 896;
 const THUMB_SIDE = 240;
@@ -93,8 +93,7 @@ function setStageSize(width, height) {
   stage.style.aspectRatio = `${width} / ${height}`;
 }
 
-async function setTestPhoto(input) {
-  const image = await loadImage(input);
+async function setTestPhoto(image) {
   const features = await extractFeatures(image);
   const photo = fitWithin(image, PHOTO_SIDE);
   image.close?.();
@@ -104,8 +103,7 @@ async function setTestPhoto(input) {
   currentDists = null;
 }
 
-async function addRef(input) {
-  const image = await loadImage(input);
+async function addRef(image) {
   const { feats, dim } = await extractFeatures(image);
   const thumb = fitWithin(image, THUMB_SIDE);
   image.close?.();
@@ -274,7 +272,7 @@ function useOwnObject() {
 function loadExampleTest(idx) {
   return runTask(async () => {
     statusLine.textContent = "Running model in browser...";
-    await setTestPhoto(activeExample.tests[idx].src);
+    await setTestPhoto(await loadImage(activeExample.tests[idx].src));
     activeTestIdx = idx;
     renderChoices();
     await compare();
@@ -287,10 +285,10 @@ function loadExample(example) {
     activeExample = example;
     activeTestIdx = 0;
     renderChoices();
-    await setTestPhoto(example.tests[0].src);
+    await setTestPhoto(await loadImage(example.tests[0].src));
     for (const [i, src] of example.intact.entries()) {
       statusLine.textContent = `Reading intact photo ${i + 1} of ${example.intact.length}...`;
-      await addRef(src);
+      await addRef(await loadImage(src));
     }
     await compare();
   }, "Could not load example");
@@ -301,15 +299,16 @@ refFileInput.addEventListener("change", () => {
   refFileInput.value = "";
   if (!files.length) return;
   runTask(async () => {
-    if (activeExample) useOwnObject();
     const failed = [];
     let used = 0;
     for (const file of files) {
-      if (refs.length >= MAX_REFS) break;
+      if (!activeExample && refs.length >= MAX_REFS) break;
       used++;
       statusLine.textContent = `Reading intact photo ${used} of ${files.length}...`;
       try {
-        await addRef(file);
+        const image = await loadImage(file);
+        if (activeExample) useOwnObject();
+        await addRef(image);
       } catch {
         failed.push(file.name);
       }
@@ -327,8 +326,9 @@ testFileInput.addEventListener("change", () => {
   if (!file) return;
   runTask(async () => {
     statusLine.textContent = "Running model in browser...";
+    const image = await loadImage(file);
     if (activeExample) useOwnObject();
-    await setTestPhoto(file);
+    await setTestPhoto(image);
     await compare();
   }, `Could not read ${file.name}`);
 });
