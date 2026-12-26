@@ -41,7 +41,7 @@
         </figcaption>
       </figure>
 
-      <p class="verdict" id="status-line">Loading the 5.8 MB ONNX model...</p>
+      <p class="verdict" id="status-line" role="status">Loading the 5.8 MB ONNX model...</p>
 
       <p class="actions">
         <span id="test-choices" class="inline-group"></span>
@@ -78,13 +78,16 @@
         <li>Objects have to look alike and be photographed from a similar angle.</li>
         <li>The background should be plain and consistent across photos.</li>
         <li>Small or low-contrast scratches and dents can be missed.</li>
-        <li>The page highlights the most unusual region rather than giving a damaged yes/no verdict.</li>
+        <li>The page shows how unusual each region is. It gives no damaged yes/no verdict, and intact photos can show a
+          faint highlight.</li>
       </ul>
 
       <h2>Benchmark</h2>
       <p class="muted">
         Held-out VisA snack categories (cashew, chewinggum, fryum, pipe_fryum), 10 intact photos, simulated hand-held
-        rotation, zoom, shift, and brightness changes (mean of 3 draws). VisA is licensed under CC BY 4.0.
+        rotation, zoom, shift, and brightness changes (mean of 3 draws). The examples above use 6 intact photos. Hit
+        rate is the share of damaged photos where the most unusual patch lies on the damage or directly next to it.
+        VisA is licensed under CC BY 4.0.
       </p>
 
       <div class="table-wrap">
@@ -102,7 +105,7 @@
               <td>Chance</td>
               <td class="num">0.500</td>
               <td class="num">6.7%</td>
-              <td class="num">&mdash;</td>
+              <td class="num"></td>
             </tr>
             <tr>
               <td>MobileNetV3-Small (not distilled)</td>
@@ -131,6 +134,11 @@
           </tbody>
         </table>
       </div>
+      <p class="muted table-note">
+        On four other VisA categories used to choose the model (macaroni1, macaroni2, capsules, candle), the distilled
+        student reaches 0.744 ROC-AUC and a 45.5% hit rate. Those photos show several small objects at once. The page
+        works best with one object that fills the frame.
+      </p>
 
       <footer>
         <p class="muted">

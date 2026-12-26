@@ -87,7 +87,18 @@ a,
 }
 
 .action-link input {
-  display: none;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.action-link:disabled,
+.action-link:has(input:disabled),
+.thumb-remove:disabled {
+  opacity: 0.45;
+  cursor: default;
 }
 
 @media (hover: hover) {
@@ -106,6 +117,7 @@ a,
 
 a:focus-visible,
 .action-link:focus-visible,
+.action-link:has(input:focus-visible),
 .thumb-remove:focus-visible {
   outline: 2px solid var(--pink);
   outline-offset: 3px;
@@ -123,7 +135,7 @@ a:focus-visible,
   background: #f3f1ee;
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
   cursor: crosshair;
-  touch-action: none;
+  touch-action: pan-y;
   overflow: hidden;
 }
 
@@ -206,7 +218,7 @@ figcaption {
   position: relative;
 }
 
-.thumb-wrap img {
+.thumb-wrap canvas {
   display: block;
   width: 100%;
   aspect-ratio: 1 / 1;
@@ -239,6 +251,10 @@ figcaption {
 .table-wrap {
   overflow-x: auto;
   margin-top: 12px;
+}
+
+.table-note {
+  margin-top: 14px;
 }
 
 table {

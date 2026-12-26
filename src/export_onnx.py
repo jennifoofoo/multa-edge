@@ -14,9 +14,9 @@ from data import CAT_COLS, NUM_COLS, ROOT, encode_tabular, load_table
 from model import EdgeStudent, OnnxStudent
 
 RESULTS_DIR = ROOT / "results"
-WEB_PUBLIC = ROOT / "web" / "public"
-MODEL_OUT_DIR = WEB_PUBLIC / "model"
-SAMPLES_DIR = WEB_PUBLIC / "samples"
+# Kept out of web/public, where student.onnx is the model of the defect demo
+MODEL_OUT_DIR = RESULTS_DIR / "grading"
+SAMPLES_DIR = MODEL_OUT_DIR / "samples"
 
 
 def load_image_tensor(path: Path) -> np.ndarray:

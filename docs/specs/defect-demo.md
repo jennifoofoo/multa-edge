@@ -46,7 +46,7 @@ Go live
 
 ## Test cases
 
-- Browser and Python give the same patch distances for the same photos (difference below 1e-3).
+- Browser and Python highlight the same patch for the bundled example photos, and patch distances differ by less than 0.1. The 8-bit model already varies by about 0.02 between ONNX Runtime settings.
 - An intact photo that is also in memory gives distances close to 0.
 - Fewer than 5 intact photos shows a hint and no result.
 - Removing an intact photo updates the result.
