@@ -1,0 +1,1466 @@
+{
+  "k": 10,
+  "models": [
+    {
+      "id": "dinov2_small_2",
+      "blocks": 2,
+      "size_mb": 5.43,
+      "test": {
+        "auc": 0.7976,
+        "auc_ci95": [
+          0.7603,
+          0.8323
+        ],
+        "hit_rate": 0.6306,
+        "hit_rate_ci95": [
+          0.5778,
+          0.6806
+        ]
+      },
+      "validation": {
+        "auc": 0.5832,
+        "auc_ci95": [
+          0.5395,
+          0.6261
+        ],
+        "hit_rate": 0.2199,
+        "hit_rate_ci95": [
+          0.1795,
+          0.2621
+        ]
+      },
+      "per_category": {
+        "cashew": [
+          0.789,
+          0.4611
+        ],
+        "chewinggum": [
+          0.8871,
+          0.8278
+        ],
+        "fryum": [
+          0.7631,
+          0.6667
+        ],
+        "pipe_fryum": [
+          0.751,
+          0.5667
+        ],
+        "macaroni1": [
+          0.5819,
+          0.4389
+        ],
+        "macaroni2": [
+          0.6161,
+          0.1552
+        ],
+        "capsules": [
+          0.5268,
+          0.1073
+        ],
+        "candle": [
+          0.608,
+          0.1782
+        ]
+      },
+      "hit_rate_by_defect_size": {
+        "small": 0.3083,
+        "medium": 0.4374,
+        "large": 0.5401
+      },
+      "hit_rate_by_defect_size_pooled": {
+        "small": 0.2453,
+        "medium": 0.346,
+        "large": 0.6941
+      }
+    },
+    {
+      "id": "dinov2_small_3",
+      "blocks": 3,
+      "size_mb": 7.24,
+      "test": {
+        "auc": 0.8254,
+        "auc_ci95": [
+          0.7922,
+          0.8574
+        ],
+        "hit_rate": 0.7431,
+        "hit_rate_ci95": [
+          0.6944,
+          0.7875
+        ]
+      },
+      "validation": {
+        "auc": 0.606,
+        "auc_ci95": [
+          0.5621,
+          0.6475
+        ],
+        "hit_rate": 0.3234,
+        "hit_rate_ci95": [
+          0.2792,
+          0.3672
+        ]
+      },
+      "per_category": {
+        "cashew": [
+          0.7731,
+          0.6
+        ],
+        "chewinggum": [
+          0.9192,
+          0.8778
+        ],
+        "fryum": [
+          0.8287,
+          0.7556
+        ],
+        "pipe_fryum": [
+          0.7806,
+          0.7389
+        ],
+        "macaroni1": [
+          0.602,
+          0.4222
+        ],
+        "macaroni2": [
+          0.5959,
+          0.2816
+        ],
+        "capsules": [
+          0.5113,
+          0.1299
+        ],
+        "candle": [
+          0.7149,
+          0.4598
+        ]
+      },
+      "hit_rate_by_defect_size": {
+        "small": 0.4646,
+        "medium": 0.5223,
+        "large": 0.6203
+      },
+      "hit_rate_by_defect_size_pooled": {
+        "small": 0.392,
+        "medium": 0.4557,
+        "large": 0.7595
+      }
+    },
+    {
+      "id": "dinov2_small_4",
+      "blocks": 4,
+      "size_mb": 9.05,
+      "test": {
+        "auc": 0.8571,
+        "auc_ci95": [
+          0.8263,
+          0.8862
+        ],
+        "hit_rate": 0.8,
+        "hit_rate_ci95": [
+          0.7569,
+          0.8431
+        ]
+      },
+      "validation": {
+        "auc": 0.6299,
+        "auc_ci95": [
+          0.5895,
+          0.6704
+        ],
+        "hit_rate": 0.4265,
+        "hit_rate_ci95": [
+          0.3802,
+          0.4736
+        ]
+      },
+      "per_category": {
+        "cashew": [
+          0.8117,
+          0.6611
+        ],
+        "chewinggum": [
+          0.9194,
+          0.8278
+        ],
+        "fryum": [
+          0.8459,
+          0.7944
+        ],
+        "pipe_fryum": [
+          0.8515,
+          0.9167
+        ],
+        "macaroni1": [
+          0.6322,
+          0.5944
+        ],
+        "macaroni2": [
+          0.6148,
+          0.4195
+        ],
+        "capsules": [
+          0.5097,
+          0.1921
+        ],
+        "candle": [
+          0.7629,
+          0.5
+        ]
+      },
+      "hit_rate_by_defect_size": {
+        "small": 0.6062,
+        "medium": 0.6051,
+        "large": 0.635
+      },
+      "hit_rate_by_defect_size_pooled": {
+        "small": 0.5786,
+        "medium": 0.5084,
+        "large": 0.7595
+      }
+    },
+    {
+      "id": "dinov2_small_6",
+      "blocks": 6,
+      "size_mb": 12.67,
+      "test": {
+        "auc": 0.9213,
+        "auc_ci95": [
+          0.8998,
+          0.9426
+        ],
+        "hit_rate": 0.7833,
+        "hit_rate_ci95": [
+          0.7375,
+          0.8236
+        ]
+      },
+      "validation": {
+        "auc": 0.6836,
+        "auc_ci95": [
+          0.6456,
+          0.7233
+        ],
+        "hit_rate": 0.3749,
+        "hit_rate_ci95": [
+          0.3243,
+          0.4258
+        ]
+      },
+      "per_category": {
+        "cashew": [
+          0.891,
+          0.7278
+        ],
+        "chewinggum": [
+          0.97,
+          0.8556
+        ],
+        "fryum": [
+          0.8881,
+          0.7222
+        ],
+        "pipe_fryum": [
+          0.9359,
+          0.8278
+        ],
+        "macaroni1": [
+          0.667,
+          0.4833
+        ],
+        "macaroni2": [
+          0.5744,
+          0.3448
+        ],
+        "capsules": [
+          0.655,
+          0.3842
+        ],
+        "candle": [
+          0.8381,
+          0.2874
+        ]
+      },
+      "hit_rate_by_defect_size": {
+        "small": 0.5729,
+        "medium": 0.5732,
+        "large": 0.5992
+      },
+      "hit_rate_by_defect_size_pooled": {
+        "small": 0.5178,
+        "medium": 0.4726,
+        "large": 0.7553
+      }
+    },
+    {
+      "id": "dinov2_small_8",
+      "blocks": 8,
+      "size_mb": 16.28,
+      "test": {
+        "auc": 0.9531,
+        "auc_ci95": [
+          0.936,
+          0.969
+        ],
+        "hit_rate": 0.8931,
+        "hit_rate_ci95": [
+          0.8611,
+          0.9236
+        ]
+      },
+      "validation": {
+        "auc": 0.786,
+        "auc_ci95": [
+          0.7508,
+          0.8199
+        ],
+        "hit_rate": 0.642,
+        "hit_rate_ci95": [
+          0.5892,
+          0.691
+        ]
+      },
+      "per_category": {
+        "cashew": [
+          0.9358,
+          0.7833
+        ],
+        "chewinggum": [
+          0.98,
+          0.95
+        ],
+        "fryum": [
+          0.9338,
+          0.8778
+        ],
+        "pipe_fryum": [
+          0.9627,
+          0.9611
+        ],
+        "macaroni1": [
+          0.7794,
+          0.7
+        ],
+        "macaroni2": [
+          0.6365,
+          0.6034
+        ],
+        "capsules": [
+          0.8715,
+          0.6667
+        ],
+        "candle": [
+          0.8568,
+          0.5977
+        ]
+      },
+      "hit_rate_by_defect_size": {
+        "small": 0.7333,
+        "medium": 0.7707,
+        "large": 0.8038
+      },
+      "hit_rate_by_defect_size_pooled": {
+        "small": 0.696,
+        "medium": 0.7194,
+        "large": 0.8924
+      }
+    },
+    {
+      "id": "dinov2_small_10",
+      "blocks": 10,
+      "size_mb": 19.9,
+      "test": {
+        "auc": 0.9587,
+        "auc_ci95": [
+          0.9431,
+          0.9733
+        ],
+        "hit_rate": 0.9236,
+        "hit_rate_ci95": [
+          0.8958,
+          0.95
+        ]
+      },
+      "validation": {
+        "auc": 0.8087,
+        "auc_ci95": [
+          0.7736,
+          0.8423
+        ],
+        "hit_rate": 0.6963,
+        "hit_rate_ci95": [
+          0.6455,
+          0.7446
+        ]
+      },
+      "per_category": {
+        "cashew": [
+          0.9292,
+          0.8889
+        ],
+        "chewinggum": [
+          0.9886,
+          0.95
+        ],
+        "fryum": [
+          0.945,
+          0.8944
+        ],
+        "pipe_fryum": [
+          0.972,
+          0.9611
+        ],
+        "macaroni1": [
+          0.7667,
+          0.6889
+        ],
+        "macaroni2": [
+          0.6927,
+          0.7126
+        ],
+        "capsules": [
+          0.9065,
+          0.7514
+        ],
+        "candle": [
+          0.8691,
+          0.6322
+        ]
+      },
+      "hit_rate_by_defect_size": {
+        "small": 0.7729,
+        "medium": 0.8132,
+        "large": 0.8481
+      },
+      "hit_rate_by_defect_size_pooled": {
+        "small": 0.7505,
+        "medium": 0.7532,
+        "large": 0.9304
+      }
+    },
+    {
+      "id": "dinov2_small_12",
+      "blocks": 12,
+      "size_mb": 23.52,
+      "test": {
+        "auc": 0.9668,
+        "auc_ci95": [
+          0.9528,
+          0.9794
+        ],
+        "hit_rate": 0.9028,
+        "hit_rate_ci95": [
+          0.8708,
+          0.9333
+        ]
+      },
+      "validation": {
+        "auc": 0.814,
+        "auc_ci95": [
+          0.7781,
+          0.8488
+        ],
+        "hit_rate": 0.6901,
+        "hit_rate_ci95": [
+          0.6389,
+          0.7405
+        ]
+      },
+      "per_category": {
+        "cashew": [
+          0.9479,
+          0.7944
+        ],
+        "chewinggum": [
+          0.9905,
+          0.9167
+        ],
+        "fryum": [
+          0.9558,
+          0.9111
+        ],
+        "pipe_fryum": [
+          0.973,
+          0.9889
+        ],
+        "macaroni1": [
+          0.7752,
+          0.7222
+        ],
+        "macaroni2": [
+          0.7053,
+          0.592
+        ],
+        "capsules": [
+          0.8864,
+          0.7853
+        ],
+        "candle": [
+          0.8893,
+          0.6609
+        ]
+      },
+      "hit_rate_by_defect_size": {
+        "small": 0.7562,
+        "medium": 0.8217,
+        "large": 0.8165
+      },
+      "hit_rate_by_defect_size_pooled": {
+        "small": 0.74,
+        "medium": 0.7215,
+        "large": 0.9325
+      }
+    },
+    {
+      "id": "eva02_tiny_3",
+      "blocks": 3,
+      "size_mb": 2.88,
+      "test": {
+        "auc": 0.9146,
+        "auc_ci95": [
+          0.8906,
+          0.936
+        ],
+        "hit_rate": 0.8556,
+        "hit_rate_ci95": [
+          0.8167,
+          0.8931
+        ]
+      },
+      "validation": {
+        "auc": 0.7468,
+        "auc_ci95": [
+          0.7066,
+          0.7859
+        ],
+        "hit_rate": 0.6935,
+        "hit_rate_ci95": [
+          0.6492,
+          0.7386
+        ]
+      },
+      "per_category": {
+        "cashew": [
+          0.8738,
+          0.7778
+        ],
+        "chewinggum": [
+          0.9412,
+          0.8722
+        ],
+        "fryum": [
+          0.8818,
+          0.8556
+        ],
+        "pipe_fryum": [
+          0.9618,
+          0.9167
+        ],
+        "macaroni1": [
+          0.8911,
+          0.8167
+        ],
+        "macaroni2": [
+          0.7024,
+          0.7356
+        ],
+        "capsules": [
+          0.6152,
+          0.4802
+        ],
+        "candle": [
+          0.7784,
+          0.7414
+        ]
+      },
+      "hit_rate_by_defect_size": {
+        "small": 0.7354,
+        "medium": 0.7686,
+        "large": 0.8228
+      },
+      "hit_rate_by_defect_size_pooled": {
+        "small": 0.7338,
+        "medium": 0.7046,
+        "large": 0.8882
+      }
+    },
+    {
+      "id": "eva02_tiny_6",
+      "blocks": 6,
+      "size_mb": 4.32,
+      "test": {
+        "auc": 0.9427,
+        "auc_ci95": [
+          0.9231,
+          0.9601
+        ],
+        "hit_rate": 0.8792,
+        "hit_rate_ci95": [
+          0.843,
+          0.9139
+        ]
+      },
+      "validation": {
+        "auc": 0.7634,
+        "auc_ci95": [
+          0.7233,
+          0.801
+        ],
+        "hit_rate": 0.5541,
+        "hit_rate_ci95": [
+          0.4999,
+          0.6079
+        ]
+      },
+      "per_category": {
+        "cashew": [
+          0.922,
+          0.8167
+        ],
+        "chewinggum": [
+          0.9447,
+          0.8889
+        ],
+        "fryum": [
+          0.9348,
+          0.9167
+        ],
+        "pipe_fryum": [
+          0.9693,
+          0.8944
+        ],
+        "macaroni1": [
+          0.8385,
+          0.7167
+        ],
+        "macaroni2": [
+          0.6319,
+          0.5172
+        ],
+        "capsules": [
+          0.6869,
+          0.3559
+        ],
+        "candle": [
+          0.8963,
+          0.6264
+        ]
+      },
+      "hit_rate_by_defect_size": {
+        "small": 0.6604,
+        "medium": 0.6773,
+        "large": 0.8186
+      },
+      "hit_rate_by_defect_size_pooled": {
+        "small": 0.6184,
+        "medium": 0.6266,
+        "large": 0.9114
+      }
+    },
+    {
+      "id": "eva02_tiny_9",
+      "blocks": 9,
+      "size_mb": 5.76,
+      "test": {
+        "auc": 0.9396,
+        "auc_ci95": [
+          0.9177,
+          0.9578
+        ],
+        "hit_rate": 0.8722,
+        "hit_rate_ci95": [
+          0.8361,
+          0.9042
+        ]
+      },
+      "validation": {
+        "auc": 0.7728,
+        "auc_ci95": [
+          0.7333,
+          0.8119
+        ],
+        "hit_rate": 0.5369,
+        "hit_rate_ci95": [
+          0.4829,
+          0.592
+        ]
+      },
+      "per_category": {
+        "cashew": [
+          0.9318,
+          0.8111
+        ],
+        "chewinggum": [
+          0.9344,
+          0.8833
+        ],
+        "fryum": [
+          0.9373,
+          0.9278
+        ],
+        "pipe_fryum": [
+          0.955,
+          0.8667
+        ],
+        "macaroni1": [
+          0.7938,
+          0.6611
+        ],
+        "macaroni2": [
+          0.7044,
+          0.4885
+        ],
+        "capsules": [
+          0.7355,
+          0.4407
+        ],
+        "candle": [
+          0.8575,
+          0.5575
+        ]
+      },
+      "hit_rate_by_defect_size": {
+        "small": 0.7021,
+        "medium": 0.6645,
+        "large": 0.7532
+      },
+      "hit_rate_by_defect_size_pooled": {
+        "small": 0.673,
+        "medium": 0.538,
+        "large": 0.9093
+      }
+    },
+    {
+      "id": "eva02_tiny_12",
+      "blocks": 12,
+      "size_mb": 7.21,
+      "test": {
+        "auc": 0.8648,
+        "auc_ci95": [
+          0.832,
+          0.8961
+        ],
+        "hit_rate": 0.6069,
+        "hit_rate_ci95": [
+          0.5514,
+          0.6569
+        ]
+      },
+      "validation": {
+        "auc": 0.7018,
+        "auc_ci95": [
+          0.6563,
+          0.7448
+        ],
+        "hit_rate": 0.3773,
+        "hit_rate_ci95": [
+          0.321,
+          0.4387
+        ]
+      },
+      "per_category": {
+        "cashew": [
+          0.7975,
+          0.3889
+        ],
+        "chewinggum": [
+          0.9036,
+          0.7111
+        ],
+        "fryum": [
+          0.8879,
+          0.65
+        ],
+        "pipe_fryum": [
+          0.8703,
+          0.6778
+        ],
+        "macaroni1": [
+          0.7198,
+          0.4278
+        ],
+        "macaroni2": [
+          0.6206,
+          0.3448
+        ],
+        "capsules": [
+          0.6635,
+          0.2825
+        ],
+        "candle": [
+          0.8032,
+          0.454
+        ]
+      },
+      "hit_rate_by_defect_size": {
+        "small": 0.4979,
+        "medium": 0.4798,
+        "large": 0.5021
+      },
+      "hit_rate_by_defect_size_pooled": {
+        "small": 0.5073,
+        "medium": 0.3502,
+        "large": 0.6224
+      }
+    },
+    {
+      "id": "mobilenetv3_small_100",
+      "size_mb": 0.3,
+      "test": {
+        "auc": 0.862,
+        "auc_ci95": [
+          0.8286,
+          0.8914
+        ],
+        "hit_rate": 0.7028,
+        "hit_rate_ci95": [
+          0.65,
+          0.7542
+        ]
+      },
+      "validation": {
+        "auc": 0.6385,
+        "auc_ci95": [
+          0.5947,
+          0.6823
+        ],
+        "hit_rate": 0.2743,
+        "hit_rate_ci95": [
+          0.2264,
+          0.3278
+        ]
+      },
+      "per_category": {
+        "cashew": [
+          0.7805,
+          0.4389
+        ],
+        "chewinggum": [
+          0.9109,
+          0.8389
+        ],
+        "fryum": [
+          0.8729,
+          0.7
+        ],
+        "pipe_fryum": [
+          0.8836,
+          0.8333
+        ],
+        "macaroni1": [
+          0.6547,
+          0.4111
+        ],
+        "macaroni2": [
+          0.5375,
+          0.1667
+        ],
+        "capsules": [
+          0.5892,
+          0.2034
+        ],
+        "candle": [
+          0.7728,
+          0.3161
+        ]
+      },
+      "hit_rate_by_defect_size": {
+        "small": 0.3187,
+        "medium": 0.4756,
+        "large": 0.6814
+      },
+      "hit_rate_by_defect_size_pooled": {
+        "small": 0.2767,
+        "medium": 0.365,
+        "large": 0.8333
+      }
+    },
+    {
+      "id": "student",
+      "blocks": 9,
+      "size_mb": 5.84,
+      "test": {
+        "auc": 0.9311,
+        "auc_ci95": [
+          0.9096,
+          0.9515
+        ],
+        "hit_rate": 0.8542,
+        "hit_rate_ci95": [
+          0.8125,
+          0.8917
+        ]
+      },
+      "validation": {
+        "auc": 0.7441,
+        "auc_ci95": [
+          0.7044,
+          0.7835
+        ],
+        "hit_rate": 0.4725,
+        "hit_rate_ci95": [
+          0.4166,
+          0.5293
+        ]
+      },
+      "per_category": {
+        "cashew": [
+          0.8931,
+          0.6722
+        ],
+        "chewinggum": [
+          0.9399,
+          0.85
+        ],
+        "fryum": [
+          0.9208,
+          0.9222
+        ],
+        "pipe_fryum": [
+          0.9707,
+          0.9722
+        ],
+        "macaroni1": [
+          0.7124,
+          0.5278
+        ],
+        "macaroni2": [
+          0.6649,
+          0.6437
+        ],
+        "capsules": [
+          0.7904,
+          0.3333
+        ],
+        "candle": [
+          0.8089,
+          0.3851
+        ]
+      },
+      "hit_rate_by_defect_size": {
+        "small": 0.6188,
+        "medium": 0.6561,
+        "large": 0.7215
+      },
+      "hit_rate_by_defect_size_pooled": {
+        "small": 0.631,
+        "medium": 0.5042,
+        "large": 0.8608
+      }
+    },
+    {
+      "id": "eva02_tiny_3_int8",
+      "size_mb": 2.88,
+      "test": {
+        "auc": 0.9037,
+        "auc_ci95": [
+          0.8775,
+          0.9269
+        ],
+        "hit_rate": 0.8389,
+        "hit_rate_ci95": [
+          0.7972,
+          0.8778
+        ]
+      },
+      "validation": {
+        "auc": 0.7227,
+        "auc_ci95": [
+          0.6831,
+          0.7622
+        ],
+        "hit_rate": 0.6818,
+        "hit_rate_ci95": [
+          0.6353,
+          0.7285
+        ]
+      },
+      "per_category": {
+        "cashew": [
+          0.8537,
+          0.7444
+        ],
+        "chewinggum": [
+          0.9337,
+          0.8333
+        ],
+        "fryum": [
+          0.869,
+          0.8556
+        ],
+        "pipe_fryum": [
+          0.9586,
+          0.9222
+        ],
+        "macaroni1": [
+          0.8898,
+          0.85
+        ],
+        "macaroni2": [
+          0.6812,
+          0.7069
+        ],
+        "capsules": [
+          0.5748,
+          0.4463
+        ],
+        "candle": [
+          0.7449,
+          0.7241
+        ]
+      },
+      "hit_rate_by_defect_size": {
+        "small": 0.7146,
+        "medium": 0.7601,
+        "large": 0.8101
+      },
+      "hit_rate_by_defect_size_pooled": {
+        "small": 0.7254,
+        "medium": 0.6793,
+        "large": 0.8797
+      }
+    },
+    {
+      "id": "eva02_tiny_6_int8",
+      "size_mb": 4.32,
+      "test": {
+        "auc": 0.9354,
+        "auc_ci95": [
+          0.915,
+          0.9543
+        ],
+        "hit_rate": 0.875,
+        "hit_rate_ci95": [
+          0.8403,
+          0.9111
+        ]
+      },
+      "validation": {
+        "auc": 0.7609,
+        "auc_ci95": [
+          0.7218,
+          0.7994
+        ],
+        "hit_rate": 0.547,
+        "hit_rate_ci95": [
+          0.4965,
+          0.5976
+        ]
+      },
+      "per_category": {
+        "cashew": [
+          0.9167,
+          0.8056
+        ],
+        "chewinggum": [
+          0.9436,
+          0.9056
+        ],
+        "fryum": [
+          0.9257,
+          0.9056
+        ],
+        "pipe_fryum": [
+          0.9555,
+          0.8833
+        ],
+        "macaroni1": [
+          0.8434,
+          0.7167
+        ],
+        "macaroni2": [
+          0.6501,
+          0.477
+        ],
+        "capsules": [
+          0.6858,
+          0.3277
+        ],
+        "candle": [
+          0.8641,
+          0.6667
+        ]
+      },
+      "hit_rate_by_defect_size": {
+        "small": 0.6708,
+        "medium": 0.673,
+        "large": 0.7954
+      },
+      "hit_rate_by_defect_size_pooled": {
+        "small": 0.6247,
+        "medium": 0.5992,
+        "large": 0.9156
+      }
+    },
+    {
+      "id": "eva02_tiny_9_int8",
+      "size_mb": 5.76,
+      "test": {
+        "auc": 0.9112,
+        "auc_ci95": [
+          0.8854,
+          0.9346
+        ],
+        "hit_rate": 0.825,
+        "hit_rate_ci95": [
+          0.7806,
+          0.8639
+        ]
+      },
+      "validation": {
+        "auc": 0.7692,
+        "auc_ci95": [
+          0.73,
+          0.8084
+        ],
+        "hit_rate": 0.554,
+        "hit_rate_ci95": [
+          0.4981,
+          0.6105
+        ]
+      },
+      "per_category": {
+        "cashew": [
+          0.894,
+          0.7556
+        ],
+        "chewinggum": [
+          0.9216,
+          0.85
+        ],
+        "fryum": [
+          0.9214,
+          0.9
+        ],
+        "pipe_fryum": [
+          0.9079,
+          0.7944
+        ],
+        "macaroni1": [
+          0.8025,
+          0.6944
+        ],
+        "macaroni2": [
+          0.702,
+          0.5057
+        ],
+        "capsules": [
+          0.7156,
+          0.4068
+        ],
+        "candle": [
+          0.8565,
+          0.6092
+        ]
+      },
+      "hit_rate_by_defect_size": {
+        "small": 0.65,
+        "medium": 0.6667,
+        "large": 0.7574
+      },
+      "hit_rate_by_defect_size_pooled": {
+        "small": 0.6436,
+        "medium": 0.5359,
+        "large": 0.8945
+      }
+    },
+    {
+      "id": "dinov2_small_4_int8",
+      "size_mb": 9.05,
+      "test": {
+        "auc": 0.8532,
+        "auc_ci95": [
+          0.8218,
+          0.8828
+        ],
+        "hit_rate": 0.8014,
+        "hit_rate_ci95": [
+          0.7583,
+          0.8431
+        ]
+      },
+      "validation": {
+        "auc": 0.6247,
+        "auc_ci95": [
+          0.5842,
+          0.6659
+        ],
+        "hit_rate": 0.4323,
+        "hit_rate_ci95": [
+          0.3873,
+          0.4778
+        ]
+      },
+      "per_category": {
+        "cashew": [
+          0.8096,
+          0.65
+        ],
+        "chewinggum": [
+          0.9193,
+          0.8389
+        ],
+        "fryum": [
+          0.8397,
+          0.7889
+        ],
+        "pipe_fryum": [
+          0.8442,
+          0.9278
+        ],
+        "macaroni1": [
+          0.6224,
+          0.5889
+        ],
+        "macaroni2": [
+          0.6217,
+          0.4195
+        ],
+        "capsules": [
+          0.5024,
+          0.1977
+        ],
+        "candle": [
+          0.7521,
+          0.523
+        ]
+      },
+      "hit_rate_by_defect_size": {
+        "small": 0.5938,
+        "medium": 0.6178,
+        "large": 0.6456
+      },
+      "hit_rate_by_defect_size_pooled": {
+        "small": 0.566,
+        "medium": 0.519,
+        "large": 0.7722
+      }
+    },
+    {
+      "id": "mobilenetv3_small_100_int8",
+      "size_mb": 0.3,
+      "test": {
+        "auc": 0.6376,
+        "auc_ci95": [
+          0.5919,
+          0.6853
+        ],
+        "hit_rate": 0.2583,
+        "hit_rate_ci95": [
+          0.2139,
+          0.3014
+        ]
+      },
+      "validation": {
+        "auc": 0.4797,
+        "auc_ci95": [
+          0.4321,
+          0.5268
+        ],
+        "hit_rate": 0.0436,
+        "hit_rate_ci95": [
+          0.0238,
+          0.0663
+        ]
+      },
+      "per_category": {
+        "cashew": [
+          0.6931,
+          0.0056
+        ],
+        "chewinggum": [
+          0.6399,
+          0.1944
+        ],
+        "fryum": [
+          0.5895,
+          0.4667
+        ],
+        "pipe_fryum": [
+          0.6278,
+          0.3667
+        ],
+        "macaroni1": [
+          0.4795,
+          0.0778
+        ],
+        "macaroni2": [
+          0.505,
+          0.023
+        ],
+        "capsules": [
+          0.4844,
+          0.0621
+        ],
+        "candle": [
+          0.45,
+          0.0115
+        ]
+      },
+      "hit_rate_by_defect_size": {
+        "small": 0.0417,
+        "medium": 0.1635,
+        "large": 0.2532
+      },
+      "hit_rate_by_defect_size_pooled": {
+        "small": 0.0377,
+        "medium": 0.116,
+        "large": 0.3038
+      }
+    }
+  ],
+  "student_minus": {
+    "eva02_tiny_3_int8": {
+      "test": {
+        "auc": {
+          "difference": 0.0274,
+          "ci95": [
+            0.0054,
+            0.0499
+          ]
+        },
+        "hit_rate": {
+          "difference": 0.0153,
+          "ci95": [
+            -0.0236,
+            0.0556
+          ]
+        }
+      },
+      "validation": {
+        "auc": {
+          "difference": 0.0215,
+          "ci95": [
+            -0.0246,
+            0.0677
+          ]
+        },
+        "hit_rate": {
+          "difference": -0.2094,
+          "ci95": [
+            -0.2678,
+            -0.151
+          ]
+        }
+      }
+    },
+    "eva02_tiny_6_int8": {
+      "test": {
+        "auc": {
+          "difference": -0.0042,
+          "ci95": [
+            -0.0208,
+            0.0132
+          ]
+        },
+        "hit_rate": {
+          "difference": -0.0208,
+          "ci95": [
+            -0.0569,
+            0.0153
+          ]
+        }
+      },
+      "validation": {
+        "auc": {
+          "difference": -0.0167,
+          "ci95": [
+            -0.052,
+            0.02
+          ]
+        },
+        "hit_rate": {
+          "difference": -0.0745,
+          "ci95": [
+            -0.1263,
+            -0.0259
+          ]
+        }
+      }
+    },
+    "eva02_tiny_9_int8": {
+      "test": {
+        "auc": {
+          "difference": 0.0199,
+          "ci95": [
+            -0.0006,
+            0.0422
+          ]
+        },
+        "hit_rate": {
+          "difference": 0.0292,
+          "ci95": [
+            -0.0069,
+            0.0667
+          ]
+        }
+      },
+      "validation": {
+        "auc": {
+          "difference": -0.025,
+          "ci95": [
+            -0.0605,
+            0.0134
+          ]
+        },
+        "hit_rate": {
+          "difference": -0.0816,
+          "ci95": [
+            -0.135,
+            -0.0332
+          ]
+        }
+      }
+    },
+    "eva02_tiny_9": {
+      "test": {
+        "auc": {
+          "difference": -0.0085,
+          "ci95": [
+            -0.0257,
+            0.008
+          ]
+        },
+        "hit_rate": {
+          "difference": -0.0181,
+          "ci95": [
+            -0.0542,
+            0.0153
+          ]
+        }
+      },
+      "validation": {
+        "auc": {
+          "difference": -0.0287,
+          "ci95": [
+            -0.0626,
+            0.0102
+          ]
+        },
+        "hit_rate": {
+          "difference": -0.0645,
+          "ci95": [
+            -0.118,
+            -0.0123
+          ]
+        }
+      }
+    }
+  },
+  "chance_by_defect_size": {
+    "small": 0.0176,
+    "medium": 0.0307,
+    "large": 0.0834
+  },
+  "chance_by_defect_size_pooled": {
+    "small": 0.0148,
+    "medium": 0.0229,
+    "large": 0.094
+  },
+  "median_defect_area_percent": {
+    "small": 0.035,
+    "medium": 0.165,
+    "large": 0.452
+  }
+}

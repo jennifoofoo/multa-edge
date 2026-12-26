@@ -1,0 +1,144 @@
+{
+  "training_data": [
+    {
+      "name": "COCO val2017 (filtered CC BY 2.0 / CC BY-SA 2.0 / PD, no NC/ND)",
+      "license": "CC BY 2.0 / CC BY-SA 2.0 / Public Domain",
+      "count": 1279
+    },
+    {
+      "name": "Caltech-101",
+      "license": "CC BY 4.0 (https://data.caltech.edu/records/mzrjq-6wc02)",
+      "count": 9144
+    },
+    {
+      "name": "TudoBonus",
+      "license": "CC BY 4.0 (https://huggingface.co/datasets/TudoBonus/tudobonus)",
+      "count": 9677
+    },
+    {
+      "name": "VisA pcb1-4 Normal (disjoint from Val & Test)",
+      "license": "CC BY 4.0 (https://github.com/amazon-science/spot-diff)",
+      "count": 4016
+    }
+  ],
+  "training_total_unique_images": 24116,
+  "val_categories": [
+    "macaroni1",
+    "macaroni2",
+    "capsules",
+    "candle"
+  ],
+  "test_categories": [
+    "cashew",
+    "chewinggum",
+    "fryum",
+    "pipe_fryum"
+  ],
+  "student_backbone": "eva02_tiny_patch14_336.mim_in22k_ft_in1k (9 blocks, MIT license)",
+  "models": {
+    "student_int8_onnx": {
+      "path": "web/public/model/student.onnx",
+      "size_mb": 5.84,
+      "fp32_onnx_max_diff": 8.87e-07,
+      "pt_vs_int8_cos": 0.99626,
+      "val": {
+        "model": "web/public/model/student.onnx",
+        "k": 10,
+        "macaroni1": {
+          "auc": 0.7077777777777777,
+          "hit_rate": 0.5277777777777778,
+          "chance": 0.0205078125
+        },
+        "macaroni2": {
+          "auc": 0.6679629629629629,
+          "hit_rate": 0.6091954022988506,
+          "chance": 0.015288254310344827
+        },
+        "capsules": {
+          "auc": 0.7945370370370369,
+          "hit_rate": 0.3163841807909604,
+          "chance": 0.0234375
+        },
+        "candle": {
+          "auc": 0.8054629629629629,
+          "hit_rate": 0.367816091954023,
+          "chance": 0.022881869612068964
+        },
+        "mean": {
+          "auc": 0.7439351851851852,
+          "hit_rate": 0.455293363205403,
+          "chance": 0.020528859105603446
+        }
+      },
+      "test": {
+        "model": "web/public/model/student.onnx",
+        "k": 10,
+        "cashew": {
+          "auc": 0.8935185185185186,
+          "hit_rate": 0.6666666666666666,
+          "chance": 0.025944010416666666
+        },
+        "chewinggum": {
+          "auc": 0.94,
+          "hit_rate": 0.8500000000000001,
+          "chance": 0.065625
+        },
+        "fryum": {
+          "auc": 0.9225925925925925,
+          "hit_rate": 0.9277777777777777,
+          "chance": 0.1455078125
+        },
+        "pipe_fryum": {
+          "auc": 0.9702777777777777,
+          "hit_rate": 0.9611111111111109,
+          "chance": 0.029541015625
+        },
+        "mean": {
+          "auc": 0.9315972222222222,
+          "hit_rate": 0.8513888888888888,
+          "chance": 0.06665445963541666
+        }
+      }
+    },
+    "teacher_int8_onnx": {
+      "path": "web/public/model/teacher_int8.onnx",
+      "size_mb": 23.52,
+      "fp32_onnx_max_diff": 1.38e-06,
+      "pt_vs_int8_cos": 0.96865,
+      "test": {
+        "model": "web/public/model/teacher_int8.onnx",
+        "k": 10,
+        "cashew": {
+          "auc": 0.9477777777777777,
+          "hit_rate": 0.8000000000000002,
+          "chance": 0.025944010416666666
+        },
+        "chewinggum": {
+          "auc": 0.9822222222222222,
+          "hit_rate": 0.9166666666666666,
+          "chance": 0.065625
+        },
+        "fryum": {
+          "auc": 0.9488888888888889,
+          "hit_rate": 0.9111111111111111,
+          "chance": 0.1455078125
+        },
+        "pipe_fryum": {
+          "auc": 0.9745370370370369,
+          "hit_rate": 0.9833333333333334,
+          "chance": 0.029541015625
+        },
+        "mean": {
+          "auc": 0.9633564814814813,
+          "hit_rate": 0.9027777777777778,
+          "chance": 0.06665445963541666
+        }
+      }
+    }
+  },
+  "what_did_not_work": [
+    "MobileNetV3-Small FPN student (1.35M params, 5.39 MB FP32) plateaued at VAL AUC 0.641 / hit 28.9% after 8 epochs of DINOv2 patch distillation (barely above un-distilled 0.639 / 27.4%).",
+    "Pruned DINOv2 ViT-S/14 (3 blocks) was 7.24 MB in INT8 ONNX, exceeding the 6 MB limit.",
+    "Standard EVA-02 TorchScript export duplicated RoPE sin/cos tables across blocks (19.35 MB INT8); caching a single shared FP16 RoPE buffer reduced 9-block EVA-02 Tiny INT8 ONNX to 5.84 MB."
+  ]
+}

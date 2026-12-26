@@ -1,0 +1,72 @@
+{
+  "dataset": "Industry Biscuit (Cookie), https://www.kaggle.com/datasets/imonbilk/industry-biscuit-cookie-dataset",
+  "license": "LGPL 3.0, photos are not included here",
+  "note": "Photos drawn at random before the first run. The dataset has no defect masks, so hits were judged by eye.",
+  "references": [
+    "1052.jpg",
+    "0372.jpg",
+    "0563.jpg",
+    "1075.jpg",
+    "0390.jpg",
+    "0195.jpg",
+    "0307.jpg",
+    "0436.jpg",
+    "0423.jpg",
+    "0382.jpg"
+  ],
+  "intact": [
+    "1090.jpg",
+    "1021.jpg"
+  ],
+  "damaged": [
+    {
+      "file": "1185.jpg",
+      "circle_on_damage": true
+    },
+    {
+      "file": "0777.jpg",
+      "circle_on_damage": false
+    },
+    {
+      "file": "0695.jpg",
+      "circle_on_damage": true
+    },
+    {
+      "file": "0664.jpg",
+      "circle_on_damage": true
+    },
+    {
+      "file": "0720.jpg",
+      "circle_on_damage": true
+    }
+  ],
+  "hits": "4 of 5",
+  "auc_all_originals": {
+    "damaged_photos": 751,
+    "intact_photos": 464,
+    "student": {
+      "all": 0.9614,
+      "Defect_Shape": 0.9402,
+      "Defect_Object": 0.9999,
+      "Defect_Color": 0.9912
+    },
+    "eva02_tiny_3_int8": {
+      "all": 0.9083,
+      "Defect_Shape": 0.8847,
+      "Defect_Object": 0.9959,
+      "Defect_Color": 0.886
+    },
+    "eva02_tiny_6_int8": {
+      "all": 0.9439,
+      "Defect_Shape": 0.9104,
+      "Defect_Object": 0.998,
+      "Defect_Color": 0.9989
+    },
+    "eva02_tiny_9_int8": {
+      "all": 0.9623,
+      "Defect_Shape": 0.941,
+      "Defect_Object": 0.9979,
+      "Defect_Color": 0.9958
+    }
+  }
+}
